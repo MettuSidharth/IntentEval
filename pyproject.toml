@@ -1,0 +1,6 @@
+[project]
+name = "intenteval"
+version = "0.1.0"
+description = "Offline structured intent evaluation mini-project"
+requires-python = ">=3.10"
+dependencies = []

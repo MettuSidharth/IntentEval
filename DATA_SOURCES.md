@@ -1,0 +1,18 @@
+# Dataset provenance and license
+
+## Included
+
+- Original IntentEval demo: 12 fictional shopping utterances and two hand-written prediction fixtures.
+- `stress_labels.jsonl`: 1,200 **synthetic**, seeded variations from 30 scenario templates. Source is `intenteval/challenge.py`, seed 20261224, 40 variants/family. Gold labels are generated from the scenario's intended operation, not copied from either extractor. SHA-256: `1ddb76e0c1e9653bc853e033be436d74f51b7edc67b28b03795ad86ece0da7a0`. A larger scalability run uses seed 20261225, 400 variants/family (12,000). These are repeated families, **not 1,200/12,000 independent conversations**. Two bugs were corrected after the first default benchmark; final scores are regression results, not independent estimates.
+- `holdout_challenge.jsonl`: 30 distinct synthetic edge-case utterances authored after the final extractor implementation was frozen. No rule changes were made after the first holdout run. The labels follow this project's narrow budget/preference/usage contract. SHA-256: `5f06f61fe35bc9052b33a6d0a688a8e0c5228d43aea20c2628216223c57eb8d0`. This is a held-out scenario set, but it is still author-designed and small; not an independently human-annotated benchmark.
+- `abcd_negative_sample.jsonl`: 16 non-identifying, delexed customer turns selected from three conversations in ASAPP's [ABCD public training sample](https://github.com/asappresearch/abcd/blob/master/data/abcd_sample.json), blob SHA `1dc76afbcf02768691bc91e2244bac9845c972d9`. The repository provides code and data and [MIT license](https://github.com/asappresearch/abcd/blob/master/LICENSE), included in THIRD_PARTY_LICENSES.md. Original intent labels and conversation/turn identifiers are retained for attribution; IntentEval adds a fictional state and a manually adapted "no_change" label only for selected refund/return/promo inquiries or conversation turns outside our three supported fields. These are **not** original shopping-budget labels, not an official ABCD test split, and not evidence of generalization to all ABCD queries. Personal scenario fields and identifying turns were not copied.
+
+ABCD citation: Derek Chen, Howard Chen, Yi Yang, Alex Lin and Zhou Yu (2021), *Action-Based Conversations Dataset: A Corpus for Building More In-Depth Task-Oriented Dialogue Systems*, NAACL-HLT, pp. 3002–3017. [Paper](https://aclanthology.org/2021.naacl-main.239/).
+
+## Further public datasets reviewed, not bundled or benchmarked
+
+- [PRESTO](https://github.com/google-research-datasets/presto), CC BY 4.0. More than 550k multilingual contextual human-generated examples; includes code-switching, disfluencies and revisions with structured context. Good candidate for a future semantic parsing adapter, but its list/contact action schema differs from this project. [Paper](https://doi.org/10.48550/arxiv.2303.08954).
+- [MASSIVE](https://www.amazon.science/code-and-datasets/massive), CC BY 4.0 ([license description](https://www.amazon.science/blog/amazon-releases-51-language-dataset-for-language-understanding)). More than a million localized virtual-assistant utterances with intent and slot annotations. Useful for multilingual slot-extraction testing; its general-assistant ontology does not directly label relative customer budgets or tentative commitments.
+- [MG-ShopDial](https://iai-group.github.io/MG-ShopDial/), 64 English shopping dialogues (2,196 turns) with search/recommendation/QA intent annotations. The dataset card states open access, but no explicit reuse license was verified in the repository, so none of its text was copied.
+
+No private business data, production customer data, or previous live-model evaluation outputs were used. No API calls, network model requests or model training occurred.

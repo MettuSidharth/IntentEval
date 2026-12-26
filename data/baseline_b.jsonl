@@ -1,0 +1,12 @@
+{"id": "01", "response": "{\"changes\": [{\"field\": \"budget\", \"operation\": \"set\", \"value\": 18000}]}"}
+{"id": "02", "response": "{\"changes\": [{\"field\": \"budget\", \"operation\": \"increase_by\", \"value\": 2500}]}"}
+{"id": "03", "response": "{\"changes\": [{\"field\": \"budget\", \"operation\": \"set\", \"value\": 19500}]}"}
+{"id": "04", "response": "{\"changes\": [{\"field\": \"preference\", \"operation\": \"set\", \"value\": \"  SILVER Tablet   \"}]}"}
+{"id": "05", "response": "{\"changes\": [{\"field\": \"preference\", \"operation\": \"remove\", \"value\": \"silver tablet\"}]}"}
+{"id": "06", "response": "{\"changes\": [{\"field\": \"preference\", \"operation\": \"set\", \"value\": \"refurbished laptop\"}, {\"field\": \"usage\", \"operation\": \"set\", \"value\": \"online classes\"}]}"}
+{"id": "07", "response": "{\"changes\": []}"}
+{"id": "08", "response": "{\"changes\": []}"}
+{"id": "09", "response": "{\"changes\": []}"}
+{"id": "10", "response": "{\"changes\": [{\"field\": \"budget\", \"operation\": \"set\", \"value\": 19500}]}"}
+{"id": "11", "response": "{\"changes\": [{\"field\": \"preference\", \"operation\": \"set\", \"value\": \"new laptop\"}]}"}
+{"id": "12", "response": "{\"changes\": []}"}

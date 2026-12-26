@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="870" viewBox="0 0 1400 870" role="img" aria-labelledby="title description">
+<title id="title">IntentEval: one message, two interpretations</title>
+<desc id="description">Fictional labelled budget increase from 24,500 rupees by 3,500. The actual naive rule extractor proposes replacing the budget with 3,500, which the guard allows but mismatches the expected meaning. The actual state-aware extractor proposes increasing the budget by 3,500; the guard allows it, producing the expected 28,000. Both preserve preference. No language model is involved.</desc>
+<defs>
+ <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3edff"/><stop offset=".56" stop-color="#ece4f7"/><stop offset="1" stop-color="#fbf5e9"/></linearGradient>
+ <linearGradient id="bubble" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffcf8"/><stop offset="1" stop-color="#f8f4fd"/></linearGradient>
+ <radialGradient id="wash"><stop stop-color="#d9c5fa" stop-opacity=".72"/><stop offset="1" stop-color="#d9c5fa" stop-opacity="0"/></radialGradient>
+ <filter id="shadow" x="-20%" y="-25%" width="140%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="13" flood-color="#5e477e" flood-opacity=".09"/></filter>
+</defs>
+<rect width="1400" height="870" rx="38" fill="url(#paper)"/>
+<ellipse cx="1220" cy="142" rx="285" ry="220" fill="url(#wash)"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#29213d">
+ <circle cx="56" cy="50" r="22" fill="#322748"/><path d="M48 42v13h12m-5-5 5 5-5 5" fill="none" stroke="#faf6ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="88" y="58" font-size="26" font-weight="700" letter-spacing="-1.2">IntentEval</text><rect x="228" y="36" width="100" height="27" rx="13.5" fill="#fff" fill-opacity=".42" stroke="#d7cbe7"/><text x="278" y="54" text-anchor="middle" font-size="10" letter-spacing="1.4" font-weight="700" fill="#6a558a">WORKFLOW</text>
+ <rect x="1073" y="35" width="270" height="31" rx="15.5" fill="#e0d3f3"/><circle cx="1092" cy="50.5" r="4.5" fill="#7250a8"/><text x="1104" y="55" font-size="11" font-weight="700" letter-spacing=".7" fill="#65458f">ACTUAL RULE-ENGINE RESULT</text>
+ <text x="54" y="133" font-size="62" font-weight="700" letter-spacing="-4.5">Same message.</text>
+ <text x="54" y="198" font-family="Georgia, serif" font-style="italic" font-size="66" letter-spacing="-3.5" fill="#69479e">Different meaning.</text>
+ <text x="850" y="132" font-size="18" fill="#5e526e">Valid structured output is only the first test.</text>
+ <text x="850" y="159" font-size="18" fill="#5e526e">The meaning must match the customer's intent.</text>
+ <text x="850" y="189" font-size="12" fill="#776d86">Fictional, labelled example: relative budget increase.</text>
+ <!-- Centered customer input bubble -->
+ <g filter="url(#shadow)"><path d="M478 224 H922 Q950 224 950 252 V318 Q950 345 922 345 H508 L478 363 V345 H478 Q450 345 450 317 V252 Q450 224 478 224Z" fill="url(#bubble)" stroke="#d9cde9"/></g>
+ <text x="474" y="250" font-size="11" font-weight="700" letter-spacing="1.5" fill="#6d559d">01 / CUSTOMER MESSAGE</text>
+ <text x="474" y="282" font-size="24" font-weight="700" letter-spacing="-.7">"Bump the budget</text>
+ <rect x="673" y="261" width="28" height="28" rx="6" fill="#f6e7c4"/><text x="677" y="282" font-size="24" font-weight="700" fill="#795222">by</text>
+ <rect x="711" y="261" width="63" height="28" rx="7" fill="#ded0fa"/><text x="715" y="282" font-size="24" font-weight="700" fill="#59308d">3,500</text><text x="782" y="282" font-size="24" font-weight="700">please."</text>
+ <text x="474" y="310" font-size="12" fill="#75687f">Starting budget</text><text x="570" y="310" font-size="12" font-weight="700">INR 24,500</text><circle cx="654" cy="306" r="2.5" fill="#b09fc4"/>
+ <text x="665" y="310" font-size="12" fill="#75687f">Preference</text><text x="734" y="310" font-size="12" font-weight="700">portable projector</text>
+ <!-- Rounded branch diagram -->
+ <path d="M700 346 C700 403 360 372 360 430" fill="none" stroke="#a99ac7" stroke-width="2.3" stroke-linecap="round"/>
+ <path d="M700 346 C700 403 1040 372 1040 430" fill="none" stroke="#795bb7" stroke-width="2.8" stroke-linecap="round"/>
+ <circle cx="700" cy="346" r="5" fill="#8063b6"/><circle cx="360" cy="430" r="4.3" fill="#a99ac7"/><circle cx="1040" cy="430" r="4.3" fill="#795bb7"/>
+ <g><rect x="253" y="402" width="214" height="29" rx="14.5" fill="#f4eefb" stroke="#d4c7e6"/><text x="360" y="421" text-anchor="middle" font-size="11" font-weight="700" fill="#635079" letter-spacing=".65">PATH A / KEYWORD RULES</text></g>
+ <g><rect x="928" y="402" width="224" height="29" rx="14.5" fill="#e3d5fa" stroke="#c9b6eb"/><text x="1040" y="421" text-anchor="middle" font-size="11" font-weight="700" fill="#604394" letter-spacing=".65">PATH B / CONTEXT RULES</text></g>
+ <!-- Parallel actual outcome cards -->
+ <g filter="url(#shadow)"><rect x="65" y="445" width="590" height="323" rx="28" fill="#fffdfa" stroke="#dcd0e8"/><rect x="745" y="445" width="590" height="323" rx="28" fill="#fffdfa" stroke="#dcd0e8"/></g>
+ <g>
+ <text x="92" y="485" font-size="24" font-weight="700" letter-spacing="-.9">Naive keyword extractor</text>
+ <rect x="526" y="462" width="104" height="28" rx="14" fill="#f8dfda"/><text x="578" y="480" text-anchor="middle" font-size="11" font-weight="700" letter-spacing=".3" fill="#963e34">MISMATCH</text>
+ <text x="92" y="511" font-size="13" fill="#766a84">02 / Proposed operation</text>
+ <rect x="91" y="522" width="537" height="65" rx="16" fill="#f3edf9"/><text x="107" y="551" font-size="18" font-weight="700">Replace budget with INR 3,500.</text><text x="107" y="572" font-size="12" fill="#6c578d">SET &#183; budget &#183; 3500</text>
+ <text x="92" y="610" font-size="13" font-weight="700" fill="#6e5a95">03 / State guard: allowed</text><text x="92" y="630" font-size="12" fill="#776980">The value is valid, even though the meaning is wrong.</text>
+ <text x="92" y="659" font-size="11" font-weight="700" fill="#756982" letter-spacing=".8">BEFORE</text><text x="400" y="659" font-size="11" font-weight="700" fill="#756982" letter-spacing=".8">AFTER</text>
+ <rect x="91" y="668" width="227" height="52" rx="12" fill="#f1edf4"/><text x="105" y="700" font-size="24" font-weight="700" letter-spacing="-.8">INR 24,500</text>
+ <path d="M336 694 h43 m-9 -8 9 8-9 8" stroke="#a89bb8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="399" y="668" width="230" height="52" rx="12" fill="#fae2dd"/><text x="413" y="700" font-size="24" font-weight="700" fill="#973d34" letter-spacing="-.8">INR 3,500</text>
+ <text x="92" y="743" font-size="12" fill="#776980">Preference unchanged: portable projector.</text>
+ </g>
+ <g>
+ <text x="772" y="485" font-size="24" font-weight="700" letter-spacing="-.9">State-aware guarded extractor</text>
+ <rect x="1219" y="462" width="90" height="28" rx="14" fill="#e0eedf"/><text x="1264" y="480" text-anchor="middle" font-size="11" font-weight="700" letter-spacing=".5" fill="#365e42">MATCH</text>
+ <text x="772" y="511" font-size="13" fill="#766a84">02 / Proposed operation</text>
+ <rect x="771" y="522" width="537" height="65" rx="16" fill="#f3edf9"/><text x="787" y="551" font-size="18" font-weight="700">Increase budget by INR 3,500.</text><text x="787" y="572" font-size="12" fill="#6c578d">INCREASE_BY &#183; budget &#183; 3500</text>
+ <text x="772" y="610" font-size="13" font-weight="700" fill="#6e5a95">03 / State guard: allowed</text><text x="772" y="630" font-size="12" fill="#776980">A valid change that also matches the labelled intent.</text>
+ <text x="772" y="659" font-size="11" font-weight="700" fill="#756982" letter-spacing=".8">BEFORE</text><text x="1080" y="659" font-size="11" font-weight="700" fill="#756982" letter-spacing=".8">AFTER</text>
+ <rect x="771" y="668" width="227" height="52" rx="12" fill="#f1edf4"/><text x="785" y="700" font-size="24" font-weight="700" letter-spacing="-.8">INR 24,500</text>
+ <path d="M1016 694 h43 m-9 -8 9 8-9 8" stroke="#a89bb8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <rect x="1079" y="668" width="230" height="52" rx="12" fill="#e2efe0"/><text x="1093" y="700" font-size="24" font-weight="700" fill="#365e42" letter-spacing="-.8">INR 28,000</text>
+ <text x="772" y="743" font-size="12" fill="#776980">Preference unchanged: portable projector.</text>
+ </g>
+ <rect x="65" y="784" width="1270" height="43" rx="21.5" fill="#eaf0e5" stroke="#cbd9c7"/>
+ <circle cx="91" cy="805.5" r="9" fill="#507659"/><path d="m87 805 3 3 5-6" stroke="#fff" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="108" y="810" font-size="14" fill="#31583c" font-weight="700">Labelled expectation: INR 24,500 + INR 3,500 = INR 28,000</text>
+ <text x="856" y="809" font-size="12" fill="#4d6751">Both proposals passed the state guard; only one matched the meaning.</text>
+ <text x="65" y="850" font-size="12" fill="#6b6078">Illustrative fictional preset (relative_up-0000), executed against local deterministic Python rules. Not an LLM, a live purchase, or proof of general accuracy.</text>
+</g></svg>

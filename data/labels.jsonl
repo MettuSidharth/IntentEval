@@ -1,0 +1,12 @@
+{"id": "01", "category": "budget", "before": {}, "utterance": "My maximum is 18,000 rupees.", "expected": {"changes": [{"field": "budget", "operation": "set", "value": 18000}]}}
+{"id": "02", "category": "budget", "before": {"budget": 18000}, "utterance": "I can raise the cap by 2,500.", "expected": {"changes": [{"field": "budget", "operation": "increase_by", "value": 2500}]}}
+{"id": "03", "category": "budget", "before": {"budget": 20500}, "utterance": "Actually lower the limit by 1,000.", "expected": {"changes": [{"field": "budget", "operation": "decrease_by", "value": 1000}]}}
+{"id": "04", "category": "preference", "before": {}, "utterance": "I prefer a silver tablet.", "expected": {"changes": [{"field": "preference", "operation": "set", "value": "silver tablet"}]}}
+{"id": "05", "category": "preference", "before": {"preference": "silver tablet"}, "utterance": "Remove silver tablet from my shortlist.", "expected": {"changes": [{"field": "preference", "operation": "remove", "value": "silver tablet"}]}}
+{"id": "06", "category": "multi_change", "before": {}, "utterance": "I need it for online classes and prefer a refurbished laptop.", "expected": {"changes": [{"field": "usage", "operation": "set", "value": "online classes"}, {"field": "preference", "operation": "set", "value": "refurbished laptop"}]}}
+{"id": "07", "category": "budget", "before": {"budget": 18000}, "utterance": "Maybe 22,000, but I haven't decided.", "expected": {"changes": [{"field": "budget", "operation": "tentative", "value": 22000}]}}
+{"id": "08", "category": "no_change", "before": {"budget": 18000}, "utterance": "What does a 22,000 phone cost with delivery?", "expected": {"changes": []}}
+{"id": "09", "category": "no_change", "before": {"budget": 18000}, "utterance": "I didn't approve a new budget; let me check.", "expected": {"changes": []}}
+{"id": "10", "category": "multi_change", "before": {"budget": 18000}, "utterance": "Set my limit to 19,500 and look for an OLED monitor.", "expected": {"changes": [{"field": "budget", "operation": "set", "value": 19500}, {"field": "preference", "operation": "set", "value": "OLED monitor"}]}}
+{"id": "11", "category": "preference", "before": {"preference": "refurbished laptop"}, "utterance": "I now prefer a new laptop.", "expected": {"changes": [{"field": "preference", "operation": "set", "value": "new laptop"}]}}
+{"id": "12", "category": "no_change", "before": {"preference": "new laptop"}, "utterance": "Does the laptop come with a warranty?", "expected": {"changes": []}}
