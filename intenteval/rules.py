@@ -15,6 +15,13 @@ MAX_BUDGET = 1_000_000
 # Indian and Western grouping, possible decimal plus k suffix.
 AMOUNT = re.compile(r"(?<![\w.-])(-?\d[\d,]*(?:\.\d+)?)(?:\s*(k)\b)?", re.I)
 TERMINAL = re.compile(r"[.!?;]\s*$")
+# Conservative grammar guards; the rule engine must never silently convert a
+# foreign currency into INR or treat a negated action as an ordinary command.
+NON_INR = re.compile(r"[$€£¥]|\b(?:usd|eur|gbp|jpy|cad|aud|aed|sgd|cny|dollars?|euros?|pounds?|yen)\b", re.I)
+NEGATED_UPDATE = re.compile(r"\b(?:do not|don['’]t|never|not to)\s+(?:want\s+to\s+)?(?:raise|lower|increase|decrease|reduce|change|update|set|add|bump|cut|cap)\b", re.I)
+NEGATED_PREFERENCE = re.compile(r"\b(?:do not|don['’]t|never)\s+(?:prefer|want)\b", re.I)
+COMMA_AMOUNT = re.compile(r"\d+(?:,\d+)+")
+VALID_GROUPS = re.compile(r"(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3})\Z")
 
 
 def change(field: str, op: str, value: Any) -> dict:
@@ -97,6 +104,12 @@ def guarded(utterance: str, before: dict) -> dict:
     if any(x in text for x in ("never mind", "forget that", "cancel that", "don't change", "do not change", "keep it unchanged", " వద్దు", "change mat karo", "అలాగే ఉంచు")):
         return nochange
 
+    if NEGATED_UPDATE.search(text):
+        return nochange
+    if NEGATED_PREFERENCE.search(text):
+        # A denial may mean withdrawal but the requested operation is unclear.
+        return clear
+
     # Pure information requests do not mutate state. But explicit commands
     # such as "can you raise" still count as changes.
     inquiry = bool(re.search(r"(?:what|how much|does|is it|do you|can i|would it|compare)", text))
@@ -105,6 +118,13 @@ def guarded(utterance: str, before: dict) -> dict:
         return nochange
 
     budget_topic = any(x in text for x in ("budget", "limit", "cap", "max", "rupee", "₹", "rs ", "బడ్జెట్", "खर्च", "budget ko"))
+    if budget_topic and (nums or AMOUNT.search(text)):
+        if NON_INR.search(text) or any(not VALID_GROUPS.fullmatch(m.group()) for m in COMMA_AMOUNT.finditer(text)):
+            return clear
+        # A number negated after another number is not a safe replacement.
+        # Explicit revisions such as "not 30k, actually 40k" remain handled below.
+        if re.search(r"\d(?:k)?\s*,?\s+(?:and\s+)?not\s+(?:inr\s+|rs\.?\s*|₹\s*)?\d", text):
+            return clear
     # Choose the last budget amount only when an explicit revision cue resolves an old value.
     correction = bool(re.search(r"\b(?:actually|instead|correction|rather|sorry|not)\b|కాదు|नहीं", text))
     uncertain = bool(re.search(r"\b(?:maybe|perhaps|possibly|might|not decided|not sure|thinking|could)\b|కావచ్చు|शायद", text))

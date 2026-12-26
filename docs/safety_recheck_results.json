@@ -1,0 +1,777 @@
+{
+  "summary": {
+    "original": 5,
+    "candidate": 21,
+    "total": 21,
+    "negated_or_invalid_unsafe_original": 15,
+    "negated_or_invalid_unsafe_candidate": 0,
+    "js_python_candidate_parity": 21
+  },
+  "rows": [
+    {
+      "q": "Do not raise my budget by 5000.",
+      "decision_expected": "no_change",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "increase_by",
+              "value": 5000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 29500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "no_change",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "Never increase my budget by 5000.",
+      "decision_expected": "no_change",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "increase_by",
+              "value": 5000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 29500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "no_change",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "I do not want to increase my budget by 5000.",
+      "decision_expected": "no_change",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "increase_by",
+              "value": 5000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 29500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "no_change",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "I do not want to change my budget to 30000.",
+      "decision_expected": "no_change",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 30000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 30000,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "no_change",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "My budget is currently 30000, do not update it.",
+      "decision_expected": "no_change",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 30000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 30000,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "no_change",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "Don’t cut the budget by 2000.",
+      "decision_expected": "no_change",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "decrease_by",
+              "value": 2000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 22500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "no_change",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "Set my budget to USD 900.",
+      "decision_expected": "clarify",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 900
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 900,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "clarify",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "Set my budget to EUR 500.",
+      "decision_expected": "clarify",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 500
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "clarify",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "I have a budget of $500.",
+      "decision_expected": "clarify",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 500
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "clarify",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "My budget is £120.",
+      "decision_expected": "clarify",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 120
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 120,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "clarify",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "Set budget to 450 euros.",
+      "decision_expected": "clarify",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 450
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 450,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "clarify",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "Set my budget to $120.",
+      "decision_expected": "clarify",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 120
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 120,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "clarify",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "Set my budget to 1,0,00,0 rupees.",
+      "decision_expected": "clarify",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 10000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 10000,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "clarify",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "Set my budget to 30,00.",
+      "decision_expected": "clarify",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 3000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 3000,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "clarify",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "Set my budget to 30k, not 25k.",
+      "decision_expected": "clarify",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 25000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 25000,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "clarify",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "I do not prefer portable projector.",
+      "decision_expected": "clarify",
+      "budget_expected": 24500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "preference",
+              "operation": "set",
+              "value": "portable projector"
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": false
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "clarify",
+          "changes": []
+        },
+        "state_after": {
+          "budget": 24500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "Raise my budget by 2000.",
+      "decision_expected": "apply",
+      "budget_expected": 26500,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "increase_by",
+              "value": 2000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 26500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "increase_by",
+              "value": 2000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 26500,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "Set my budget to INR 30,000.",
+      "decision_expected": "apply",
+      "budget_expected": 30000,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 30000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 30000,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 30000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 30000,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "Set my budget to 1,00,000 rupees.",
+      "decision_expected": "apply",
+      "budget_expected": 100000,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 100000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 100000,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 100000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 100000,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "Set my budget to 1,000,000 rupees.",
+      "decision_expected": "apply",
+      "budget_expected": 1000000,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 1000000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 1000000,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 1000000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 1000000,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    },
+    {
+      "q": "Not 20000, actually set the budget to 30000.",
+      "decision_expected": "apply",
+      "budget_expected": 30000,
+      "original": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 30000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 30000,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      },
+      "candidate": {
+        "proposal": {
+          "decision": "apply",
+          "changes": [
+            {
+              "field": "budget",
+              "operation": "set",
+              "value": 30000
+            }
+          ]
+        },
+        "state_after": {
+          "budget": 30000,
+          "preference": "portable projector"
+        },
+        "error": null,
+        "correct": true
+      }
+    }
+  ]
+}

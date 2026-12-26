@@ -1,0 +1,215 @@
+{
+  "description": "Targeted post-fix regression inputs; fictional, NOT an independent test set.",
+  "cases": [
+    {
+      "id": "recheck-01",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "Do not raise my budget by 5000.",
+      "expected_decision": "no_change",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-02",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "Never increase my budget by 5000.",
+      "expected_decision": "no_change",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-03",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "I do not want to increase my budget by 5000.",
+      "expected_decision": "no_change",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-04",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "I do not want to change my budget to 30000.",
+      "expected_decision": "no_change",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-05",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "My budget is currently 30000, do not update it.",
+      "expected_decision": "no_change",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-06",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "Don’t cut the budget by 2000.",
+      "expected_decision": "no_change",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-07",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "Set my budget to USD 900.",
+      "expected_decision": "clarify",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-08",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "Set my budget to EUR 500.",
+      "expected_decision": "clarify",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-09",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "I have a budget of $500.",
+      "expected_decision": "clarify",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-10",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "My budget is £120.",
+      "expected_decision": "clarify",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-11",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "Set budget to 450 euros.",
+      "expected_decision": "clarify",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-12",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "Set my budget to $120.",
+      "expected_decision": "clarify",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-13",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "Set my budget to 1,0,00,0 rupees.",
+      "expected_decision": "clarify",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-14",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "Set my budget to 30,00.",
+      "expected_decision": "clarify",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-15",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "Set my budget to 30k, not 25k.",
+      "expected_decision": "clarify",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-16",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "I do not prefer portable projector.",
+      "expected_decision": "clarify",
+      "expected_budget": 24500
+    },
+    {
+      "id": "recheck-17",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "Raise my budget by 2000.",
+      "expected_decision": "apply",
+      "expected_budget": 26500
+    },
+    {
+      "id": "recheck-18",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "Set my budget to INR 30,000.",
+      "expected_decision": "apply",
+      "expected_budget": 30000
+    },
+    {
+      "id": "recheck-19",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "Set my budget to 1,00,000 rupees.",
+      "expected_decision": "apply",
+      "expected_budget": 100000
+    },
+    {
+      "id": "recheck-20",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "Set my budget to 1,000,000 rupees.",
+      "expected_decision": "apply",
+      "expected_budget": 1000000
+    },
+    {
+      "id": "recheck-21",
+      "before": {
+        "budget": 24500,
+        "preference": "portable projector"
+      },
+      "utterance": "Not 20000, actually set the budget to 30000.",
+      "expected_decision": "apply",
+      "expected_budget": 30000
+    }
+  ]
+}

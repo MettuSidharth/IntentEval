@@ -40,7 +40,13 @@ Open **http://127.0.0.1:8766/** after starting the dashboard; stop it with Ctrl+
 
 In the workflow image above, the fictional customer's original budget is INR 24,500 and they ask to increase it by INR 3,500. Both proposals pass the state guard; naive SET leaves INR 3,500, while INCREASE_BY yields the expected INR 28,000. Only the latter matches the label. This is a real execution of bundled preset relative_up-0000, not a fabricated LLM response.
 
-## Evaluation results
+## December 26 safety recheck
+
+New custom-input testing exposed direct negation, foreign-currency amounts, malformed digit grouping and trailing rejected amounts being incorrectly committed. A conservative update now preserves state or requests clarification on those recognized patterns. This does not make the narrow grammar a safe transaction engine.
+
+The targeted, deliberately authored 21-case regression check went from **5/21 to 21/21 correct decision and final state**. Among 16 negated/invalid requests, the old version mutated state 15 times; the revised one mutated none. All five positive controls still worked. The original 1,200 seeded regression cases remained 1,120/1,200. The previously frozen 30-case set, now reused after edits and therefore **not a new holdout**, improved from 19/30 to 21/30 exact matches; one unsafe false mutation remains. See [SAFETY_RECHECK.md](docs/SAFETY_RECHECK.md) for methodology, case-level evidence, exact reproduction and limitations.
+
+## Historical evaluation results (original released rules)
 
 The benchmark executes real local rules, not a language model. The regression generator has only **30 scenario families**, so 1,200 or 12,000 variants are correlated, not independent conversations. Its cases informed two fixes; the separate 30-item hand-authored holdout was added after the rules were frozen and was not used for tuning.
 
@@ -53,11 +59,11 @@ The benchmark executes real local rules, not a language model. The regression ge
 | Holdout correct clarifications | 0 / 10 | 8 / 10 |
 | ABCD negative-control sample (16) | 15 / 16 | 16 / 16 |
 
-The larger run reproduced the same proportions; 15/15 injected malformed response faults were detected. The guarded extractor still fails **11 of 30** holdout cases, including negation, foreign currencies, and some multilingual or compound requests. Three false mutations remain. The guard is not a production safety guarantee. The 16 delexed public ABCD turns have adapted no-change labels; this is not the official ABCD intent benchmark.
+The larger run reproduced the same proportions; 15/15 injected malformed response faults were detected. The original guarded extractor failed **11 of 30** holdout cases, including negation, foreign currencies, and some multilingual or compound requests. Three false mutations remained in that original run. The guard is not a production safety guarantee. The 16 delexed public ABCD turns have adapted no-change labels; this is not the official ABCD intent benchmark.
 
 The original 12 illustrative prediction fixtures are separately hand-authored. Fictional A has 6/12 semantic matches; fictional B has 9/12 despite 12/12 parse and schema passes. These fixtures illustrate a metric distinction, not improvement by a real model.
 
-Release verification: 45 automated tests on Windows (Python 3.11), including actual loopback HTTP endpoints. The original stress methodology and measured results are documented in [STRESS_RESULTS.md](STRESS_RESULTS.md). Data licensing, source provenance and hashes are documented in [DATA_SOURCES.md](DATA_SOURCES.md).
+Original release verification: 45 automated tests on Windows (Python 3.11), including actual loopback HTTP endpoints. After this safety recheck, 49 passed in the cloud (Python 3.12). The original stress methodology and measured results are documented in [STRESS_RESULTS.md](STRESS_RESULTS.md). Data licensing, source provenance and hashes are documented in [DATA_SOURCES.md](DATA_SOURCES.md).
 
 ## Evaluate your own offline outputs
 
