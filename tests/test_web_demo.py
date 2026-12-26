@@ -53,7 +53,7 @@ class DemoComparisonTests(unittest.TestCase):
         self.assertTrue(data["results"][1]["correctness"]["matched"])
 
     def test_hard_case_does_not_falsely_claim_correctness(self):
-        row = self.presets["holdout-22"]
+        row = self.presets["holdout-02"]
         data = compare({"utterance": row["utterance"], "before": row["before"],
                         "preset_id": row["id"]}, self.presets)
         self.assertIsNotNone(data["expected"])

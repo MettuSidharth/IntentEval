@@ -1,5 +1,7 @@
 # IntentEval: adversarial testing report
 
+**Historical report for the original released rules.** A December 26 safety recheck changed the guarded rules. The outcomes below remain original measured evidence; the old holdout is now a reused regression set, not an independent evaluation of the updated rules. See [SAFETY_RECHECK.md](docs/SAFETY_RECHECK.md) for current results: 21/21 targeted cases, 21/30 reused old holdout, and one unsafe false mutation still observed in that holdout.
+
 ## What changed
 
 The original project evaluates saved structured responses through syntax, schema and semantic gates. The stress version runs two actual local deterministic extractors: a simple keyword/absolute-budget baseline and a context-aware rule extractor with an explicit clarify/no-change/apply decision plus atomic state validation. Rules receive only the utterance and existing state, never labels, case identifiers, source tags or categories. The guarded extractor can refuse missing base budgets, conflicting amounts, impossible limits and incorrect removal targets. Tentative amounts are stored separately, not silently committed as confirmed. JSON parsing now rejects duplicate keys, non-finite numbers, nesting beyond 100 levels, and raw responses over 65,536 characters.
@@ -52,4 +54,4 @@ The public data score is only a narrow out-of-domain/no-mutation control adapted
 
 ## Honest takeaway
 
-This is a runnable local engineering experiment showing a useful evaluation workflow, structured fault injection, failure diagnosis, state-invariant validation, and transparent separation of regression, holdout and external negative-control slices. The high 93.3% score on correlated generated cases is **not** a real-world model result; the 63.3% holdout is more informative about current weaknesses, though still author-designed. No paid API, customer record or production pilot was used. Do not claim general LLM accuracy or that the prototype is safe for actual transactions.
+This is a runnable local engineering experiment showing a useful evaluation workflow, structured fault injection, failure diagnosis, state-invariant validation, and transparent separation of regression, holdout and external negative-control slices. The high 93.3% score on correlated generated cases is **not** a real-world model result; the original 63.3% holdout was more informative about weaknesses at that time, though still author-designed. No paid API, customer record or production pilot was used. Do not claim general LLM accuracy or that the prototype is safe for actual transactions.
