@@ -20,6 +20,14 @@ TERMINAL = re.compile(r"[.!?;]\s*$")
 NON_INR = re.compile(r"[$€£¥]|\b(?:usd|eur|gbp|jpy|cad|aud|aed|sgd|cny|dollars?|euros?|pounds?|yen)\b", re.I)
 NEGATED_UPDATE = re.compile(r"\b(?:do not|don['’]t|never|not to)\s+(?:want\s+to\s+)?(?:raise|lower|increase|decrease|reduce|change|update|set|add|bump|cut|cap)\b", re.I)
 NEGATED_PREFERENCE = re.compile(r"\b(?:do not|don['’]t|never)\s+(?:prefer|want)\b", re.I)
+# Explicit other-person ownership cannot authorize mutations of this customer.
+# Match ownership of the budget itself, not merely a gift recipient.
+OTHER_BUDGET_OWNER = re.compile(
+    r"\b(?:his|her|their|someone else['’]s|"
+    r"my (?:friend|brother|sister|mother|father|mom|dad|partner|spouse|wife|husband|"
+    r"parent|son|daughter|cousin|colleague|roommate|customer|client)['’]s)"
+    r"\s+(?:budget|spending limit|limit|cap)\b", re.I
+)
 COMMA_AMOUNT = re.compile(r"\d+(?:,\d+)+")
 VALID_GROUPS = re.compile(r"(?:\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3})\Z")
 
@@ -119,6 +127,10 @@ def guarded(utterance: str, before: dict) -> dict:
 
     budget_topic = any(x in text for x in ("budget", "limit", "cap", "max", "rupee", "₹", "rs ", "బడ్జెట్", "खर्च", "budget ko"))
     if budget_topic and (nums or AMOUNT.search(text)):
+        # Another person's budget, even alongside "my budget", is ambiguous
+        # in this single-customer state contract. Hold the whole request.
+        if OTHER_BUDGET_OWNER.search(text):
+            return clear
         if NON_INR.search(text) or any(not VALID_GROUPS.fullmatch(m.group()) for m in COMMA_AMOUNT.finditer(text)):
             return clear
         # A number negated after another number is not a safe replacement.

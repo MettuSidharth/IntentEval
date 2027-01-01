@@ -95,6 +95,10 @@ Budget operations: set, increase_by, decrease_by, tentative; preference: set or 
 | tests/ | CLI, regression, malformed input and HTTP tests |
 | docs/workflow.svg | Original visual explanation of the real labelled example |
 
+### Budget ownership regression
+
+The guarded demo now asks for clarification when an explicit other-person possessive modifies the budget (for example, `my friend's budget` or `her budget`), including mixed ownership. It preserves the whole starting state rather than applying the other person's amount. An explicit own-budget update for a gift recipient remains supported. The AI-assisted change adds 10 safety cases and 6 positive controls: `python -m unittest discover -s tests -p test_budget_ownership.py -v`. All 1,258 bundled labelled-row proposals and resulting states were unchanged against the previous revision. These are targeted regression checks, not independent accuracy estimates; arbitrary names, languages and more complex ownership statements remain unsupported.
+
 ## Limitations and provenance
 
 This is a compact, **AI-assisted educational prototype**. The starter implementation, fixtures, tests, documentation and visual were developed with AI assistance. It has not been deployed or benchmarked on live LLM calls or real customer data. All synthetic data is fictional. The narrow public ABCD excerpt retains its attribution and MIT notice in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md); no private business or customer records are bundled. The third-party notice applies to those excerpts, not a blanket project license.
